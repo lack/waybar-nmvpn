@@ -10,14 +10,19 @@ go install github.com/lack/waybar-nmvpn@latest
 
 ## Configuration
 
+The example assumes Go's default install directory on Linux, `$HOME/go/bin`.
+If you use a custom location, replace `$HOME/go/bin` in `exec` with the
+output of `go env GOBIN` or, if that is empty, the first directory from
+`go env GOPATH` followed by `/bin`.
+
 In `$XDG_CONFIG_HOME/waybar/config`
-```json
+```jsonc
 {
     // ... other waybar configuration
     "custom/nmvpn": {
         "format": "{} {icon}",
         "return-type": "json",
-        "exec": "$GOPATH/bin/waybar-nmvpn",
+        "exec": "\"$HOME/go/bin/waybar-nmvpn\"",
         "format-icons": {
             "connected": "",
             "disconnected": "",
